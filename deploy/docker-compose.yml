@@ -1,0 +1,37 @@
+services:
+  minio:
+    image: quay.io/minio/aistor/minio:latest
+    container_name: minio
+    command: server --console-address ":9001" /data
+    environment:
+      - MINIO_ROOT_USER=raven
+      - MINIO_ROOT_PASSWORD=123456790
+      - MINIO_LICENSE=eyJhbGciOiJFUzM4NCIsInR5cCI6IkpXVCJ9.eyJhaWQiOjAsImNhcCI6MCwiaWF0IjoxLjc2NzcxNjE5MjAyOTcyMzg1OWU5LCJpc3MiOiJzdWJuZXRAbWluLmlvIiwibGlkIjoiZjE3MDUyMmMtNjg4ZS00MzhhLTgyMGQtNmFlYTc3M2UwNjRhIiwib3JnIjoiIiwicGxhbiI6IkZSRUUiLCJzdWIiOiJjaGllbnZ1b25nMTk5QGdtYWlsLmNvbSIsInRyaWFsIjpmYWxzZX0.IPMMseVzW5hzM9PEk0zcmQqTgDS0WHXzRnFha10liKsgrId1aLTn2fVVpDUpHKejIyNl3JS7GmBGTtz9TgP6cdTmw2xCSnkJaOPqSPx2Y86yjydEF2jVpCHufZy02_xF
+    volumes:
+      - minio_data:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+
+  postgres:
+    image: postgres:latest
+    container_name: postgres_container
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: mydatabase
+    ports:
+      - "5432:5432"
+    networks:
+        - local
+    volumes:
+      - pgdata:/data/postgres
+
+networks:
+  local:
+    driver: bridge
+volumes:
+  minio_data:
+    driver: local
+  pgdata:
