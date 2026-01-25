@@ -1,34 +1,44 @@
 package minio_client
 
 import (
-	"github.com/minio/minio-go/v7/pkg/credentials"
+	"sync"
+
 	"github.com/minio/minio-go/v7"
+	"github.com/minio/minio-go/v7/pkg/credentials"
+)
+
+var (
+	Client *minio.Client
+	once   = &sync.Once{}
 )
 
 type Minio struct {
-	endpoint string
+	endpoint  string
 	accessKey string
 	secretKey string
-	useSSL bool
+	useSSL    bool
 }
 
-func NewMinio(endpoint , accessKey, secretKey string, useSSL bool) *Minio {
+func NewMinio(endpoint, accessKey, secretKey string, useSSL bool) *Minio {
 	return &Minio{
-		endpoint: endpoint,
+		endpoint:  endpoint,
 		accessKey: accessKey,
 		secretKey: secretKey,
-		useSSL: useSSL,
+		useSSL:    useSSL,
 	}
 }
 
 func (m *Minio) InitMinioClient() (*minio.Client, error) {
-	minioClient, err := minio.New(m.endpoint, &minio.Options{
-		Creds:  credentials.NewStaticV4(m.accessKey, m.secretKey, ""),
-		Secure: m.useSSL,
-	})
-	if err != nil {
-		return nil, err
-	}
-	return minioClient, nil
-}
+	var err error
 
+	once.Do(func() {
+		Client, err = minio.New(m.endpoint, &minio.Options{
+			Creds:  credentials.NewStaticV4(m.accessKey, m.secretKey, ""),
+			Secure: m.useSSL,
+		})
+		if err != nil {
+			return
+		}
+	})
+	return Client, nil
+}

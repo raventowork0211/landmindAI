@@ -1,0 +1,320 @@
+basePath: /api/v1
+definitions:
+  github_com_raventowork0211_landmindAI_internal_domain_model.ChangePwdReq:
+    properties:
+      new_password:
+        type: string
+      password:
+        type: string
+      username:
+        type: string
+    type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.LoginReq:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.LoginResp:
+    properties:
+      access_token:
+        type: string
+      refresh_token:
+        type: string
+      user:
+        $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.User'
+    type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.LogoutReq:
+    properties:
+      refresh_token:
+        type: string
+    type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.LogoutResp:
+    properties:
+      username:
+        type: string
+    type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.RegisterReq:
+    properties:
+      avatar:
+        type: string
+      email:
+        type: string
+      fullname:
+        type: string
+      password:
+        type: string
+      role:
+        type: string
+      username:
+        type: string
+    required:
+    - fullname
+    - role
+    - username
+    type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.RegisterResp:
+    properties:
+      access_token:
+        type: string
+      otp_image:
+        type: string
+      refresh_token:
+        type: string
+      user:
+        $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.User'
+    type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.RenewAccessTokenReq:
+    properties:
+      refresh_token:
+        type: string
+    type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.RenewAccessTokenResp:
+    properties:
+      access_token:
+        type: string
+      user:
+        $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.User'
+    type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.ResetPwdReq:
+    properties:
+      new_password:
+        type: string
+      otp:
+        type: string
+      username:
+        type: string
+    type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.ResetPwdResp:
+    properties:
+      access_token:
+        type: string
+      refresh_token:
+        type: string
+      user:
+        $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.User'
+    type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.User:
+    properties:
+      access_token:
+        type: string
+      active:
+        type: boolean
+      avatar:
+        type: string
+      create_at:
+        type: string
+      email:
+        type: string
+      fullname:
+        type: string
+      id:
+        type: integer
+      last_login_at:
+        type: string
+      otp_secret:
+        type: string
+      password_hash:
+        type: string
+      refresh_token:
+        type: string
+      role:
+        type: string
+      update_at:
+        type: string
+      username:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: This is a sample server celler server.
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Swagger Example API
+  version: "1.0"
+paths:
+  /assets:
+    post:
+      consumes:
+      - multipart/form-data
+      description: get string by ID
+      parameters:
+      - description: Account ID
+        in: formData
+        name: documents
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses: {}
+      summary: Show an account
+      tags:
+      - accounts
+  /auth/change-password:
+    post:
+      consumes:
+      - application/json
+      description: Update password for an authenticated user
+      parameters:
+      - description: Password Change Info
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.ChangePwdReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Change Password
+      tags:
+      - Authentication
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate user and return tokens
+      parameters:
+      - description: Login Credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.LoginReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.LoginResp'
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+      summary: User Login
+      tags:
+      - Authentication
+  /auth/logout:
+    post:
+      consumes:
+      - application/json
+      description: Invalidate the refresh token and set user inactive
+      parameters:
+      - description: Logout Info
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.LogoutReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.LogoutResp'
+      summary: User Logout
+      tags:
+      - Authentication
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Create a new user account with OTP initialization
+      parameters:
+      - description: Registration Info
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.RegisterReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.RegisterResp'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Register a new user
+      tags:
+      - Authentication
+  /auth/renew-token:
+    post:
+      consumes:
+      - application/json
+      description: Get a new access token using a valid refresh token
+      parameters:
+      - description: Renewal Info
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.RenewAccessTokenReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.RenewAccessTokenResp'
+      summary: Renew Access Token
+      tags:
+      - Authentication
+  /auth/reset-password:
+    post:
+      consumes:
+      - application/json
+      description: Reset user password using a valid OTP code
+      parameters:
+      - description: Reset Password Info
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.ResetPwdReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.ResetPwdResp'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Reset Password via OTP
+      tags:
+      - Authentication
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

@@ -1,0 +1,74 @@
+{"level":"info","timestamp":"2026-01-23T21:00:59.908+0700","msg":"Loaded policies","go_version":"go1.25.5","pid":81526,"count":4}
+{"level":"info","timestamp":"2026-01-23T21:05:14.260+0700","msg":"Loaded policies","go_version":"go1.25.5","pid":98591,"count":4}
+{"level":"info","timestamp":"2026-01-23T21:05:47.380+0700","msg":"Loaded policies","go_version":"go1.25.5","pid":1538,"count":4}
+{"level":"info","timestamp":"2026-01-23T21:08:54.889+0700","msg":"Success","go_version":"go1.25.5","pid":1538,"ip":"127.0.0.1","latency":"407.708µs","status":200,"method":"GET","url":"/swagger/index.html"}
+{"level":"info","timestamp":"2026-01-23T21:08:55.228+0700","msg":"Success","go_version":"go1.25.5","pid":1538,"ip":"127.0.0.1","latency":"4.881459ms","status":200,"method":"GET","url":"/swagger/swagger-ui.css"}
+{"level":"info","timestamp":"2026-01-23T21:08:55.231+0700","msg":"Success","go_version":"go1.25.5","pid":1538,"ip":"127.0.0.1","latency":"1.454042ms","status":200,"method":"GET","url":"/swagger/swagger-ui-bundle.js"}
+{"level":"info","timestamp":"2026-01-23T21:08:55.232+0700","msg":"Success","go_version":"go1.25.5","pid":1538,"ip":"127.0.0.1","latency":"1.397125ms","status":200,"method":"GET","url":"/swagger/swagger-ui-standalone-preset.js"}
+{"level":"info","timestamp":"2026-01-23T21:08:55.568+0700","msg":"Success","go_version":"go1.25.5","pid":1538,"ip":"127.0.0.1","latency":"223.292µs","status":200,"method":"GET","url":"/swagger/doc.json"}
+{"level":"info","timestamp":"2026-01-23T21:08:55.615+0700","msg":"Success","go_version":"go1.25.5","pid":1538,"ip":"127.0.0.1","latency":"103.458µs","status":200,"method":"GET","url":"/swagger/favicon-16x16.png"}
+{"level":"info","timestamp":"2026-01-23T21:12:30.386+0700","msg":"Loaded policies","go_version":"go1.25.5","pid":28834,"count":4}
+{"level":"info","timestamp":"2026-01-23T21:12:32.344+0700","msg":"info","go_version":"go1.25.5","pid":28834,"info":{"fullname":"string","username":"raven","password":"string","avatar":"string","email":"string","role":"admin"}}
+{"level":"info","timestamp":"2026-01-23T21:21:37.507+0700","msg":"Loaded policies","go_version":"go1.25.5","pid":64359,"count":4}
+{"level":"info","timestamp":"2026-01-23T21:21:52.239+0700","msg":"info","go_version":"go1.25.5","pid":64359,"info":{"fullname":"string","username":"raven","password":"string","avatar":"string","email":"string","role":"admin"}}
+{"level":"warn","timestamp":"2026-01-23T21:21:53.013+0700","msg":"Client error","go_version":"go1.25.5","pid":64359,"ip":"127.0.0.1","latency":"774.868958ms","status":400,"method":"POST","url":"/api/v1/auth/register"}
+{"level":"info","timestamp":"2026-01-23T21:23:06.725+0700","msg":"Loaded policies","go_version":"go1.25.5","pid":70333,"count":4}
+{"level":"info","timestamp":"2026-01-23T21:23:07.937+0700","msg":"info","go_version":"go1.25.5","pid":70333,"info":{"fullname":"string","username":"raven","password":"string","avatar":"string","email":"string","role":"admin"}}
+{"level":"warn","timestamp":"2026-01-23T21:23:08.690+0700","msg":"Client error","go_version":"go1.25.5","pid":70333,"ip":"127.0.0.1","latency":"753.131459ms","status":400,"method":"POST","url":"/api/v1/auth/register"}
+{"level":"info","timestamp":"2026-01-23T21:25:18.380+0700","msg":"Loaded policies","go_version":"go1.25.5","pid":79106,"count":4}
+{"level":"info","timestamp":"2026-01-23T21:25:20.220+0700","msg":"info","go_version":"go1.25.5","pid":79106,"info":{"fullname":"string","username":"raven","password":"string","avatar":"string","email":"string","role":"admin"}}
+{"level":"warn","timestamp":"2026-01-23T21:25:20.988+0700","msg":"Client error","go_version":"go1.25.5","pid":79106,"ip":"127.0.0.1","latency":"768.498416ms","status":400,"method":"POST","url":"/api/v1/auth/register"}
+{"level":"info","timestamp":"2026-01-23T21:27:56.739+0700","msg":"Loaded policies","go_version":"go1.25.5","pid":89450,"count":4}
+{"level":"info","timestamp":"2026-01-23T21:27:59.266+0700","msg":"info","go_version":"go1.25.5","pid":89450,"info":{"fullname":"string","username":"raven","password":"string","avatar":"string","email":"string","role":"admin"}}
+{"level":"warn","timestamp":"2026-01-23T21:28:00.025+0700","msg":"Client error","go_version":"go1.25.5","pid":89450,"ip":"127.0.0.1","latency":"758.856208ms","status":400,"method":"POST","url":"/api/v1/auth/register"}
+{"level":"info","timestamp":"2026-01-23T21:37:05.784+0700","msg":"Loaded policies","go_version":"go1.25.5","pid":24850,"count":4}
+{"level":"info","timestamp":"2026-01-23T21:37:07.847+0700","msg":"info","go_version":"go1.25.5","pid":24850,"info":{"fullname":"string","username":"raven","password":"string","avatar":"string","email":"string","role":"admin"}}
+{"level":"warn","timestamp":"2026-01-23T21:37:08.597+0700","msg":"Client error","go_version":"go1.25.5","pid":24850,"ip":"127.0.0.1","latency":"750.313292ms","status":400,"method":"POST","url":"/api/v1/auth/register"}
+{"level":"info","timestamp":"2026-01-23T21:37:27.269+0700","msg":"info","go_version":"go1.25.5","pid":24850,"info":{"fullname":"string","username":"raven","password":"string","avatar":"string","email":"string","role":"admin"}}
+{"level":"info","timestamp":"2026-01-23T21:37:28.028+0700","msg":"Success","go_version":"go1.25.5","pid":24850,"ip":"127.0.0.1","latency":"758.744833ms","status":201,"method":"POST","url":"/api/v1/auth/register"}
+{"level":"warn","timestamp":"2026-01-23T21:47:53.311+0700","msg":"Client error","go_version":"go1.25.5","pid":24850,"ip":"127.0.0.1","latency":"71.917µs","status":401,"method":"POST","url":"/api/v1/auth/change-password"}
+{"level":"warn","timestamp":"2026-01-23T21:48:31.929+0700","msg":"Client error","go_version":"go1.25.5","pid":24850,"ip":"127.0.0.1","latency":"4.521959ms","status":401,"method":"POST","url":"/api/v1/auth/login"}
+{"level":"warn","timestamp":"2026-01-23T21:49:28.793+0700","msg":"Client error","go_version":"go1.25.5","pid":24850,"ip":"127.0.0.1","latency":"2.179375ms","status":401,"method":"POST","url":"/api/v1/auth/login"}
+{"level":"warn","timestamp":"2026-01-23T21:50:15.389+0700","msg":"Client error","go_version":"go1.25.5","pid":24850,"ip":"127.0.0.1","latency":"2.76475ms","status":401,"method":"POST","url":"/api/v1/auth/login"}
+{"level":"info","timestamp":"2026-01-23T21:50:47.957+0700","msg":"Loaded policies","go_version":"go1.25.5","pid":82674,"count":4}
+{"level":"warn","timestamp":"2026-01-23T21:50:49.318+0700","msg":"Client error","go_version":"go1.25.5","pid":82674,"ip":"127.0.0.1","latency":"27.39875ms","status":401,"method":"POST","url":"/api/v1/auth/login"}
+{"level":"info","timestamp":"2026-01-23T21:51:22.459+0700","msg":"Loaded policies","go_version":"go1.25.5","pid":85048,"count":4}
+{"level":"warn","timestamp":"2026-01-23T21:51:24.359+0700","msg":"Client error","go_version":"go1.25.5","pid":85048,"ip":"127.0.0.1","latency":"737.704958ms","status":401,"method":"POST","url":"/api/v1/auth/login"}
+{"level":"info","timestamp":"2026-01-23T21:51:29.692+0700","msg":"Success","go_version":"go1.25.5","pid":85048,"ip":"127.0.0.1","latency":"759.989458ms","status":200,"method":"POST","url":"/api/v1/auth/login"}
+{"level":"warn","timestamp":"2026-01-23T21:52:49.162+0700","msg":"Client error","go_version":"go1.25.5","pid":85048,"ip":"127.0.0.1","latency":"65.917µs","status":401,"method":"POST","url":"/api/v1/auth/logout"}
+{"level":"warn","timestamp":"2026-01-23T21:54:55.444+0700","msg":"Client error","go_version":"go1.25.5","pid":85048,"ip":"127.0.0.1","latency":"3.247083ms","status":401,"method":"POST","url":"/api/v1/auth/renew-token"}
+{"level":"info","timestamp":"2026-01-23T21:58:50.068+0700","msg":"Success","go_version":"go1.25.5","pid":85048,"ip":"127.0.0.1","latency":"550.75µs","status":200,"method":"GET","url":"/swagger/index.html"}
+{"level":"info","timestamp":"2026-01-23T21:58:50.082+0700","msg":"Success","go_version":"go1.25.5","pid":85048,"ip":"127.0.0.1","latency":"7.318834ms","status":200,"method":"GET","url":"/swagger/favicon-16x16.png"}
+{"level":"info","timestamp":"2026-01-23T21:58:50.083+0700","msg":"Success","go_version":"go1.25.5","pid":85048,"ip":"127.0.0.1","latency":"6.308709ms","status":200,"method":"GET","url":"/swagger/swagger-ui.css"}
+{"level":"info","timestamp":"2026-01-23T21:58:50.095+0700","msg":"Success","go_version":"go1.25.5","pid":85048,"ip":"127.0.0.1","latency":"14.720541ms","status":200,"method":"GET","url":"/swagger/swagger-ui-standalone-preset.js"}
+{"level":"info","timestamp":"2026-01-23T21:58:50.106+0700","msg":"Success","go_version":"go1.25.5","pid":85048,"ip":"127.0.0.1","latency":"32.0985ms","status":200,"method":"GET","url":"/swagger/swagger-ui-bundle.js"}
+{"level":"info","timestamp":"2026-01-23T21:58:50.366+0700","msg":"Success","go_version":"go1.25.5","pid":85048,"ip":"127.0.0.1","latency":"228.459µs","status":200,"method":"GET","url":"/swagger/doc.json"}
+{"level":"info","timestamp":"2026-01-23T22:02:40.331+0700","msg":"Loaded policies","go_version":"go1.25.5","pid":28883,"count":4}
+{"level":"info","timestamp":"2026-01-23T22:03:01.256+0700","msg":"Success","go_version":"go1.25.5","pid":28883,"ip":"127.0.0.1","latency":"785.828375ms","status":200,"method":"POST","url":"/api/v1/auth/login"}
+{"level":"info","timestamp":"2026-01-23T22:03:01.770+0700","msg":"Success","go_version":"go1.25.5","pid":28883,"ip":"127.0.0.1","latency":"288.791µs","status":200,"method":"GET","url":"/swagger/index.html"}
+{"level":"info","timestamp":"2026-01-23T22:03:01.809+0700","msg":"Success","go_version":"go1.25.5","pid":28883,"ip":"127.0.0.1","latency":"3.421916ms","status":200,"method":"GET","url":"/swagger/swagger-ui.css"}
+{"level":"info","timestamp":"2026-01-23T22:03:01.817+0700","msg":"Success","go_version":"go1.25.5","pid":28883,"ip":"127.0.0.1","latency":"1.853709ms","status":200,"method":"GET","url":"/swagger/swagger-ui-standalone-preset.js"}
+{"level":"info","timestamp":"2026-01-23T22:03:01.824+0700","msg":"Success","go_version":"go1.25.5","pid":28883,"ip":"127.0.0.1","latency":"8.801875ms","status":200,"method":"GET","url":"/swagger/swagger-ui-bundle.js"}
+{"level":"info","timestamp":"2026-01-23T22:03:01.992+0700","msg":"Success","go_version":"go1.25.5","pid":28883,"ip":"127.0.0.1","latency":"267.542µs","status":200,"method":"GET","url":"/swagger/doc.json"}
+{"level":"info","timestamp":"2026-01-23T22:04:12.362+0700","msg":"Loaded policies","go_version":"go1.25.5","pid":35687,"count":4}
+{"level":"info","timestamp":"2026-01-23T22:04:22.130+0700","msg":"Loaded policies","go_version":"go1.25.5","pid":36786,"count":4}
+{"level":"info","timestamp":"2026-01-23T22:04:23.370+0700","msg":"Success","go_version":"go1.25.5","pid":36786,"ip":"127.0.0.1","latency":"401.5µs","status":200,"method":"GET","url":"/swagger/index.html"}
+{"level":"info","timestamp":"2026-01-23T22:04:23.373+0700","msg":"Success","go_version":"go1.25.5","pid":36786,"ip":"127.0.0.1","latency":"2.028583ms","status":200,"method":"GET","url":"/swagger/swagger-ui.css"}
+{"level":"info","timestamp":"2026-01-23T22:04:23.374+0700","msg":"Success","go_version":"go1.25.5","pid":36786,"ip":"127.0.0.1","latency":"1.232166ms","status":200,"method":"GET","url":"/swagger/swagger-ui-standalone-preset.js"}
+{"level":"info","timestamp":"2026-01-23T22:04:23.375+0700","msg":"Success","go_version":"go1.25.5","pid":36786,"ip":"127.0.0.1","latency":"3.417917ms","status":200,"method":"GET","url":"/swagger/swagger-ui-bundle.js"}
+{"level":"info","timestamp":"2026-01-23T22:04:23.488+0700","msg":"Success","go_version":"go1.25.5","pid":36786,"ip":"127.0.0.1","latency":"163.417µs","status":200,"method":"GET","url":"/swagger/swagger-ui.css"}
+{"level":"info","timestamp":"2026-01-23T22:04:23.492+0700","msg":"Success","go_version":"go1.25.5","pid":36786,"ip":"127.0.0.1","latency":"1.004917ms","status":200,"method":"GET","url":"/swagger/swagger-ui-bundle.js"}
+{"level":"info","timestamp":"2026-01-23T22:04:23.496+0700","msg":"Success","go_version":"go1.25.5","pid":36786,"ip":"127.0.0.1","latency":"890.75µs","status":200,"method":"GET","url":"/swagger/swagger-ui-standalone-preset.js"}
+{"level":"info","timestamp":"2026-01-23T22:04:23.615+0700","msg":"Success","go_version":"go1.25.5","pid":36786,"ip":"127.0.0.1","latency":"338.417µs","status":200,"method":"GET","url":"/swagger/doc.json"}
+{"level":"info","timestamp":"2026-01-23T22:04:32.421+0700","msg":"Success","go_version":"go1.25.5","pid":36786,"ip":"127.0.0.1","latency":"755.430542ms","status":200,"method":"POST","url":"/api/v1/auth/login"}
+{"level":"info","timestamp":"2026-01-23T22:05:38.554+0700","msg":"Loaded policies","go_version":"go1.25.5","pid":42197,"count":4}
+{"level":"info","timestamp":"2026-01-23T22:05:38.810+0700","msg":"Success","go_version":"go1.25.5","pid":42197,"ip":"127.0.0.1","latency":"285.792µs","status":200,"method":"GET","url":"/swagger/index.html"}
+{"level":"info","timestamp":"2026-01-23T22:05:38.849+0700","msg":"Success","go_version":"go1.25.5","pid":42197,"ip":"127.0.0.1","latency":"3.528375ms","status":200,"method":"GET","url":"/swagger/swagger-ui.css"}
+{"level":"info","timestamp":"2026-01-23T22:05:38.850+0700","msg":"Success","go_version":"go1.25.5","pid":42197,"ip":"127.0.0.1","latency":"1.549542ms","status":200,"method":"GET","url":"/swagger/swagger-ui-standalone-preset.js"}
+{"level":"info","timestamp":"2026-01-23T22:05:38.853+0700","msg":"Success","go_version":"go1.25.5","pid":42197,"ip":"127.0.0.1","latency":"4.532708ms","status":200,"method":"GET","url":"/swagger/swagger-ui-bundle.js"}
+{"level":"info","timestamp":"2026-01-23T22:05:39.036+0700","msg":"Success","go_version":"go1.25.5","pid":42197,"ip":"127.0.0.1","latency":"232.792µs","status":200,"method":"GET","url":"/swagger/doc.json"}
+{"level":"info","timestamp":"2026-01-23T22:05:45.630+0700","msg":"Success","go_version":"go1.25.5","pid":42197,"ip":"127.0.0.1","latency":"776.618042ms","status":200,"method":"POST","url":"/api/v1/auth/login"}
+{"level":"info","timestamp":"2026-01-23T22:06:07.982+0700","msg":"Success","go_version":"go1.25.5","pid":42197,"ip":"127.0.0.1","latency":"1.486995875s","status":200,"method":"POST","url":"/api/v1/auth/change-password"}
+{"level":"info","timestamp":"2026-01-23T22:06:13.922+0700","msg":"Success","go_version":"go1.25.5","pid":42197,"ip":"127.0.0.1","latency":"759.515708ms","status":200,"method":"POST","url":"/api/v1/auth/login"}
+{"level":"error","timestamp":"2026-01-23T22:06:24.714+0700","msg":"Server error","go_version":"go1.25.5","pid":42197,"ip":"127.0.0.1","latency":"1.41525ms","status":500,"method":"POST","url":"/api/v1/auth/logout"}
+{"level":"warn","timestamp":"2026-01-23T22:06:33.639+0700","msg":"Client error","go_version":"go1.25.5","pid":42197,"ip":"127.0.0.1","latency":"1.63325ms","status":401,"method":"POST","url":"/api/v1/auth/renew-token"}

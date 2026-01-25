@@ -1,0 +1,6 @@
+p, admin, /*, *
+p, normal, /user/normal/*, *
+p, normal, /node/*, *
+p, normal, /system/*, *
+g, admin, normal
+

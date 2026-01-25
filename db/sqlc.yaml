@@ -1,0 +1,10 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    queries: "query/"
+    schema: "migration/"
+    gen:
+      go:
+        package: "house_db"
+        out: "house_db"
+        sql_package: "pgx/v5"
