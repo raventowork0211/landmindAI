@@ -2,13 +2,16 @@ package model
 
 type PropertyInput struct {
 	// --- Nhóm 1: Định danh & Cơ bản (Lưu cột riêng để query/sort nhanh) ---
-	Title     string  `json:"title"`      // Tiêu đề ngắn quản lý nội bộ
-	Address   string  `json:"address"`    // Địa chỉ hiển thị (có thể ẩn số nhà)
-	District  string  `json:"district"`   // Quận/Huyện (để filter)
-	City      string  `json:"city"`       // Tỉnh/Thành
-	Price     float64 `json:"price"`      // Giá tiền (VNĐ)
-	PriceUnit string  `json:"price_unit"` // "tỷ", "triệu", "tháng" (cho thuê)
-	Type      string  `json:"type"`       // "bán", "cho_thuê"
+	ID        string  `json:"id,omitempty"`      // Output only
+	UserID    string  `json:"user_id,omitempty"` // Owner ID
+	Status    string  `json:"status,omitempty"`  // active, inactive etc
+	Title     string  `json:"title"`             // Tiêu đề ngắn quản lý nội bộ
+	Address   string  `json:"address"`           // Địa chỉ hiển thị (có thể ẩn số nhà)
+	District  string  `json:"district"`          // Quận/Huyện (để filter)
+	City      string  `json:"city"`              // Tỉnh/Thành
+	Price     float64 `json:"price"`             // Giá tiền (VNĐ)
+	PriceUnit string  `json:"price_unit"`        // "tỷ", "triệu", "tháng" (cho thuê)
+	Type      string  `json:"type"`              // "bán", "cho_thuê"
 
 	// --- Nhóm 2: Thông số vật lý (Lưu vào JSONB `specs`) ---
 	Specs struct {

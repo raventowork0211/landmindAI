@@ -25,7 +25,7 @@ func init() {
 }
 
 type SkyWallClaims struct {
-	ID       int64
+	ID       string
 	Username string
 	Role     string
 	jwt.RegisteredClaims
@@ -208,4 +208,3 @@ func RequestLoggingMiddleware(logger *zap.Logger) fiber.Handler {
 		return err
 	}
 }
-

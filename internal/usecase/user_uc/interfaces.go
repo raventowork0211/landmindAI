@@ -11,5 +11,5 @@ type UserUC interface {
 	GetUser(ctx context.Context, req model.GetUserReq) (model.User, error)
 	ListUsers(ctx context.Context, req model.ListUserReq) ([]model.User, error)
 	UpdateUser(ctx context.Context, req model.UpdateUserReq) (model.User, error)
-	DeleteUser(ctx context.Context, id int) error
+	DeleteUser(ctx context.Context, username string) error
 }

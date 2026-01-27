@@ -3,7 +3,7 @@ package model
 import "time"
 
 type User struct {
-	Id           int       `json:"id,omitempty"`
+	Id           string    `json:"id,omitempty"`
 	Fullname     string    `json:"fullname,omitempty"`
 	Username     string    `json:"username,omitempty"`
 	Password     string    `json:"password_hash,omitempty"`

@@ -34,7 +34,7 @@ func (ur *userRepo) CreateUser(ctx context.Context, user *model.User) (*model.Us
 		return nil, err
 	}
 	return &model.User{
-		Id:       int(userRsp.ID),
+		Id:       userRsp.ID.String(),
 		Fullname: userRsp.Fullname,
 		Username: userRsp.Username,
 		Email:    userRsp.Email,
@@ -49,7 +49,7 @@ func (ur *userRepo) GetUser(ctx context.Context, username string) (*model.User, 
 		return nil, err
 	}
 	return &model.User{
-		Id:          int(userResp.ID),
+		Id:          userResp.ID.String(),
 		Fullname:    userResp.Fullname,
 		Username:    userResp.Username,
 		Password:    userResp.Password,
@@ -73,7 +73,7 @@ func (ur *userRepo) GetAll(ctx context.Context) ([]*model.User, error) {
 	var users []*model.User
 	for _, userResp := range usersResp {
 		users = append(users, &model.User{
-			Id:          int(userResp.ID),
+			Id:          userResp.ID.String(),
 			Fullname:    userResp.Fullname,
 			Username:    userResp.Username,
 			Email:       userResp.Email,

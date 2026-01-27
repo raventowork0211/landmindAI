@@ -36,7 +36,7 @@ func (su *sessionUC) Register(ctx context.Context, req *model.RegisterReq) (*mod
 	}
 
 	user := &model.User{
-		Id:        0,
+		Id:        "",
 		Fullname:  req.Fullname,
 		Username:  req.Username,
 		Password:  hashPassword,

@@ -5,11 +5,55 @@
 package house_db
 
 import (
+	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+type MediaAsset struct {
+	ID          uuid.UUID
+	PropertyID  uuid.UUID
+	MinioBucket string
+	MinioPath   string
+	MediaType   string
+	IsProcessed bool
+}
+
+type Post struct {
+	ID              uuid.UUID
+	PropertyID      uuid.UUID
+	SocialAccountID uuid.UUID
+	ContentText     pgtype.Text
+	Status          string
+	PlatformPostID  string
+	ScheduledAt     pgtype.Date
+}
+
+type Property struct {
+	ID        uuid.UUID
+	UserID    uuid.UUID
+	Title     string
+	Address   string
+	City      string
+	District  string
+	Price     int32
+	PriceUnit string
+	Type      string
+	Specs     []byte
+	Features  []string
+	Vibe      string
+	Status    string
+}
+
+type SocialAccount struct {
+	ID          uuid.UUID
+	UserID      uuid.UUID
+	Platform    string
+	AccessToken pgtype.Text
+	PageID      pgtype.Text
+}
+
 type User struct {
-	ID           int32
+	ID           uuid.UUID
 	Fullname     string
 	Username     string
 	Password     string

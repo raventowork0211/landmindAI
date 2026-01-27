@@ -10,7 +10,7 @@ import (
 
 func GenerateJWT(u *model.User, ExpDuration time.Duration) (string, error) {
 	claims := SkyWallClaims{
-		ID:       int64(u.Id),
+		ID:       u.Id,
 		Username: u.Username,
 		Role:     u.Role,
 		RegisteredClaims: jwt.RegisteredClaims{
