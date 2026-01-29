@@ -20,6 +20,7 @@ func NewUserHandler(userUC useruc.UserUC) UserHandler {
 // @Summary Create a new user
 // @Description Create a new user (Admin)
 // @Tags users
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Param user body model.CreateUserReq true "User Input"
@@ -44,6 +45,7 @@ func (h *UserHandler) CreateUser(c *fiber.Ctx) error {
 // @Summary Get a user
 // @Description Get a user by username
 // @Tags users
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Param username path string true "Username"
@@ -68,6 +70,7 @@ func (h *UserHandler) GetUser(c *fiber.Ctx) error {
 // @Summary List users
 // @Description List all users
 // @Tags users
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Success 200 {array} model.User
@@ -87,6 +90,7 @@ func (h *UserHandler) ListUsers(c *fiber.Ctx) error {
 // @Summary Update a user
 // @Description Update a user by username
 // @Tags users
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Param username path string true "Username"
@@ -118,6 +122,7 @@ func (h *UserHandler) UpdateUser(c *fiber.Ctx) error {
 // @Summary Delete a user
 // @Description Delete a user by username
 // @Tags users
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Param username path string true "Username"

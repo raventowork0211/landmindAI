@@ -20,6 +20,7 @@ func NewSocialAccountHandler(socialAccountUC socialaccountuc.SocialAccountUsecas
 // @Summary Create a social account
 // @Description Create a new social account
 // @Tags social-accounts
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Param account body model.SocialAccount true "Social Account Input"
@@ -46,6 +47,7 @@ func (h *SocialAccountHandler) CreateSocialAccount(c *fiber.Ctx) error {
 // @Summary Get a social account
 // @Description Get a social account by ID
 // @Tags social-accounts
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Param id path string true "Account ID"
@@ -70,6 +72,7 @@ func (h *SocialAccountHandler) GetSocialAccount(c *fiber.Ctx) error {
 // @Summary List social accounts
 // @Description List all social accounts
 // @Tags social-accounts
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Success 200 {array} model.SocialAccount
@@ -88,6 +91,7 @@ func (h *SocialAccountHandler) ListSocialAccounts(c *fiber.Ctx) error {
 // @Summary Update a social account
 // @Description Update a social account by ID
 // @Tags social-accounts
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Param id path string true "Account ID"
@@ -119,6 +123,7 @@ func (h *SocialAccountHandler) UpdateSocialAccount(c *fiber.Ctx) error {
 // @Summary Delete a social account
 // @Description Delete a social account by ID
 // @Tags social-accounts
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Param id path string true "Account ID"

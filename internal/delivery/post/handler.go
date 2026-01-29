@@ -20,6 +20,7 @@ func NewPostHandler(postUC postuc.PostUsecase) PostHandler {
 // @Summary Create a new post
 // @Description Create a new post with the input payload
 // @Tags posts
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Param post body model.PostOutput true "Post Input"
@@ -46,6 +47,7 @@ func (h *PostHandler) CreatePost(c *fiber.Ctx) error {
 // @Summary Get a post by ID
 // @Description Get a post by its ID
 // @Tags posts
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Param id path string true "Post ID"
@@ -70,6 +72,7 @@ func (h *PostHandler) GetPost(c *fiber.Ctx) error {
 // @Summary List all posts
 // @Description List all posts
 // @Tags posts
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Success 200 {array} model.PostOutput
@@ -88,6 +91,7 @@ func (h *PostHandler) ListPosts(c *fiber.Ctx) error {
 // @Summary Update a post
 // @Description Update a post by ID
 // @Tags posts
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Param id path string true "Post ID"
@@ -119,6 +123,7 @@ func (h *PostHandler) UpdatePost(c *fiber.Ctx) error {
 // @Summary Delete a post
 // @Description Delete a post by ID
 // @Tags posts
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Param id path string true "Post ID"

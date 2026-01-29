@@ -20,6 +20,7 @@ func NewPropertyHandler(propertyUC propertyuc.PropertyUsecase) PropertyHandler {
 // @Summary Create a new property
 // @Description Create a new property with the input payload
 // @Tags property
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Param property body model.PropertyInput true "Property Input"
@@ -49,6 +50,7 @@ func (h *PropertyHandler) CreateProperty(c *fiber.Ctx) error {
 // @Summary Get a property by ID
 // @Description Get a property by its ID
 // @Tags property
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Param id path string true "Property ID"
@@ -75,6 +77,7 @@ func (h *PropertyHandler) GetProperty(c *fiber.Ctx) error {
 // @Summary List all properties
 // @Description List all properties
 // @Tags property
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Success 200 {array} model.PropertyInput
@@ -94,6 +97,7 @@ func (h *PropertyHandler) ListProperties(c *fiber.Ctx) error {
 // @Summary Update a property
 // @Description Update a property by ID
 // @Tags property
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Param id path string true "Property ID"
@@ -128,6 +132,7 @@ func (h *PropertyHandler) UpdateProperty(c *fiber.Ctx) error {
 // @Summary Delete a property
 // @Description Delete a property by ID
 // @Tags property
+// @Security     BearerAuth
 // @Accept json
 // @Produce json
 // @Param id path string true "Property ID"

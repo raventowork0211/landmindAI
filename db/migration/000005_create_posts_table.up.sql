@@ -1,5 +1,5 @@
 CREATE TABLE IF NOT EXISTS posts(
-    id UUID PRIMARY KEY,
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     property_id UUID NOT NULL REFERENCES properties(id) ON DELETE CASCADE,
     social_account_id UUID NOT NULL REFERENCES social_accounts(id) ON DELETE CASCADE,
     content_text TEXT,

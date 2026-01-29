@@ -2,6 +2,7 @@ package mediaasset
 
 import (
 	"github.com/gofiber/fiber/v2"
+	_ "github.com/raventowork0211/landmindAI/internal/domain/model"
 	assetuc "github.com/raventowork0211/landmindAI/internal/usecase/asset_uc"
 )
 
@@ -19,6 +20,7 @@ func NewAssetHandler(assetUC assetuc.AssetUsecase) AssetHandler {
 // @Summary Upload media asset
 // @Description Upload a file to MinIO and create metadata
 // @Tags assets
+// @Security     BearerAuth
 // @Accept multipart/form-data
 // @Produce json
 // @Param property_id formData string true "Property ID"

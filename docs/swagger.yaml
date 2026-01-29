@@ -9,6 +9,26 @@ definitions:
       username:
         type: string
     type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.CreateUserReq:
+    properties:
+      avatar:
+        type: string
+      email:
+        type: string
+      fullname:
+        type: string
+      password:
+        type: string
+      role:
+        type: string
+      username:
+        type: string
+    type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.CreateUserResp:
+    properties:
+      user:
+        $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.User'
+    type: object
   github_com_raventowork0211_landmindAI_internal_domain_model.LoginReq:
     properties:
       password:
@@ -33,6 +53,122 @@ definitions:
   github_com_raventowork0211_landmindAI_internal_domain_model.LogoutResp:
     properties:
       username:
+        type: string
+    type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.MediaAssetInput:
+    properties:
+      is_process:
+        type: boolean
+      media_type:
+        type: string
+      minio_bucket:
+        type: string
+      minio_path:
+        type: string
+      property_id:
+        type: string
+    type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.PostOutput:
+    properties:
+      context_text:
+        type: string
+      id:
+        type: string
+      platorm_post_id:
+        type: string
+      property_id:
+        type: string
+      scheduled_at:
+        type: string
+      social_account_id:
+        type: string
+      status:
+        type: string
+    type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.PropertyInput:
+    properties:
+      address:
+        description: Địa chỉ hiển thị (có thể ẩn số nhà)
+        type: string
+      city:
+        description: Tỉnh/Thành
+        type: string
+      district:
+        description: Quận/Huyện (để filter)
+        type: string
+      features:
+        description: |-
+          --- Nhóm 3: Đặc điểm cho AI (Quan trọng nhất cho dự án của bạn) ---
+          AI sẽ dùng các keywords này để "chém gió" cho hay.
+        items:
+          type: string
+        type: array
+      id:
+        description: '--- Nhóm 1: Định danh & Cơ bản (Lưu cột riêng để query/sort
+          nhanh) ---'
+        type: string
+      media:
+        description: '--- Nhóm 4: Media (Lưu link MinIO sau khi upload) ---'
+        items:
+          properties:
+            type:
+              description: '"image", "video"'
+              type: string
+            url:
+              type: string
+          type: object
+        type: array
+      price:
+        description: Giá tiền (VNĐ)
+        type: number
+      price_unit:
+        description: '"tỷ", "triệu", "tháng" (cho thuê)'
+        type: string
+      specs:
+        description: '--- Nhóm 2: Thông số vật lý (Lưu vào JSONB `specs`) ---'
+        properties:
+          area:
+            description: Diện tích đất (m2)
+            type: number
+          bathrooms:
+            description: WC
+            type: integer
+          bedrooms:
+            description: Phòng ngủ
+            type: integer
+          direction:
+            description: Hướng nhà (Đông Tứ Trạch...) - Rất quan trọng ở VN
+            type: string
+          floors:
+            description: Số tầng
+            type: integer
+          furniture:
+            description: '"Full nội thất", "Nhà thô", "Cơ bản"'
+            type: string
+          legal:
+            description: '"Sổ hồng riêng", "Vi bằng", "Chờ sổ"'
+            type: string
+          length:
+            description: Dài (m)
+            type: number
+          width:
+            description: Ngang (m)
+            type: number
+        type: object
+      status:
+        description: active, inactive etc
+        type: string
+      title:
+        description: Tiêu đề ngắn quản lý nội bộ
+        type: string
+      type:
+        description: '"bán", "cho_thuê"'
+        type: string
+      user_id:
+        description: Owner ID
+        type: string
+      vibe:
+        description: 'Tone bài viết: "Sang trọng", "Ấm cúng", "Giá rẻ đầu tư", "Gấp"'
         type: string
     type: object
   github_com_raventowork0211_landmindAI_internal_domain_model.RegisterReq:
@@ -95,6 +231,34 @@ definitions:
       user:
         $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.User'
     type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.SocialAccount:
+    properties:
+      access_token:
+        type: string
+      id:
+        type: string
+      page_id:
+        type: string
+      platform:
+        type: string
+      user_id:
+        type: string
+    type: object
+  github_com_raventowork0211_landmindAI_internal_domain_model.UpdateUserReq:
+    properties:
+      active:
+        type: boolean
+      avatar:
+        type: string
+      email:
+        type: string
+      fullname:
+        type: string
+      role:
+        type: string
+      username:
+        type: string
+    type: object
   github_com_raventowork0211_landmindAI_internal_domain_model.User:
     properties:
       access_token:
@@ -110,7 +274,7 @@ definitions:
       fullname:
         type: string
       id:
-        type: integer
+        type: string
       last_login_at:
         type: string
       otp_secret:
@@ -144,19 +308,38 @@ paths:
     post:
       consumes:
       - multipart/form-data
-      description: get string by ID
+      description: Upload a file to MinIO and create metadata
       parameters:
-      - description: Account ID
+      - description: Property ID
         in: formData
-        name: documents
+        name: property_id
+        required: true
+        type: string
+      - description: File to upload
+        in: formData
+        name: file
         required: true
         type: file
       produces:
       - application/json
-      responses: {}
-      summary: Show an account
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.MediaAssetInput'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Upload media asset
       tags:
-      - accounts
+      - assets
   /auth/change-password:
     post:
       consumes:
@@ -312,6 +495,602 @@ paths:
       summary: Reset Password via OTP
       tags:
       - Authentication
+  /posts:
+    get:
+      consumes:
+      - application/json
+      description: List all posts
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.PostOutput'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: List all posts
+      tags:
+      - posts
+    post:
+      consumes:
+      - application/json
+      description: Create a new post with the input payload
+      parameters:
+      - description: Post Input
+        in: body
+        name: post
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.PostOutput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.PostOutput'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Create a new post
+      tags:
+      - posts
+  /posts/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a post by ID
+      parameters:
+      - description: Post ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Delete a post
+      tags:
+      - posts
+    get:
+      consumes:
+      - application/json
+      description: Get a post by its ID
+      parameters:
+      - description: Post ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.PostOutput'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Get a post by ID
+      tags:
+      - posts
+    put:
+      consumes:
+      - application/json
+      description: Update a post by ID
+      parameters:
+      - description: Post ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Post Input
+        in: body
+        name: post
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.PostOutput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.PostOutput'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Update a post
+      tags:
+      - posts
+  /properties:
+    get:
+      consumes:
+      - application/json
+      description: List all properties
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.PropertyInput'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: List all properties
+      tags:
+      - property
+    post:
+      consumes:
+      - application/json
+      description: Create a new property with the input payload
+      parameters:
+      - description: Property Input
+        in: body
+        name: property
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.PropertyInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.PropertyInput'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Create a new property
+      tags:
+      - property
+  /properties/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a property by ID
+      parameters:
+      - description: Property ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Delete a property
+      tags:
+      - property
+    get:
+      consumes:
+      - application/json
+      description: Get a property by its ID
+      parameters:
+      - description: Property ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.PropertyInput'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Get a property by ID
+      tags:
+      - property
+    put:
+      consumes:
+      - application/json
+      description: Update a property by ID
+      parameters:
+      - description: Property ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Property Input
+        in: body
+        name: property
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.PropertyInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.PropertyInput'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Update a property
+      tags:
+      - property
+  /social-accounts:
+    get:
+      consumes:
+      - application/json
+      description: List all social accounts
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.SocialAccount'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: List social accounts
+      tags:
+      - social-accounts
+    post:
+      consumes:
+      - application/json
+      description: Create a new social account
+      parameters:
+      - description: Social Account Input
+        in: body
+        name: account
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.SocialAccount'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.SocialAccount'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Create a social account
+      tags:
+      - social-accounts
+  /social-accounts/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a social account by ID
+      parameters:
+      - description: Account ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Delete a social account
+      tags:
+      - social-accounts
+    get:
+      consumes:
+      - application/json
+      description: Get a social account by ID
+      parameters:
+      - description: Account ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.SocialAccount'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Get a social account
+      tags:
+      - social-accounts
+    put:
+      consumes:
+      - application/json
+      description: Update a social account by ID
+      parameters:
+      - description: Account ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Social Account Input
+        in: body
+        name: account
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.SocialAccount'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.SocialAccount'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Update a social account
+      tags:
+      - social-accounts
+  /users:
+    get:
+      consumes:
+      - application/json
+      description: List all users
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.User'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: List users
+      tags:
+      - users
+    post:
+      consumes:
+      - application/json
+      description: Create a new user (Admin)
+      parameters:
+      - description: User Input
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.CreateUserReq'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.CreateUserResp'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Create a new user
+      tags:
+      - users
+  /users/{username}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a user by username
+      parameters:
+      - description: Username
+        in: path
+        name: username
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Delete a user
+      tags:
+      - users
+    get:
+      consumes:
+      - application/json
+      description: Get a user by username
+      parameters:
+      - description: Username
+        in: path
+        name: username
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.User'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Get a user
+      tags:
+      - users
+    put:
+      consumes:
+      - application/json
+      description: Update a user by username
+      parameters:
+      - description: Username
+        in: path
+        name: username
+        required: true
+        type: string
+      - description: User Input
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.UpdateUserReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_raventowork0211_landmindAI_internal_domain_model.User'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Update a user
+      tags:
+      - users
 securityDefinitions:
   BearerAuth:
     in: header
